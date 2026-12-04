@@ -248,7 +248,7 @@
     <div class="hero-img">
       <div class="hero-card hero-card-e1">
         <p class="hc-label">Parrilla E1</p>
-        <p class="hc-price">$139.487</p>
+        <p class="hc-price" id="hero-price-e1">$139.487</p>
         <p class="hc-envio">✓ envío incluido</p>
         <p class="hc-iva">IVA incluido</p>
       </div>
@@ -256,7 +256,7 @@
 
       <div class="hero-card hero-card-ml">
         <p class="hc-label">Oferta en</p>
-        <p class="hc-price">$69.990</p>
+        <p class="hc-price" id="hero-price-ml">$69.990</p>
         <div class="hc-divider"></div>
         <p class="hc-desc">Tienda oficial Mercado Libre</p>
         <p class="hc-free">con envío gratis</p>
@@ -394,6 +394,15 @@
     gridCaloblin.innerHTML = caloblin.map(card).join('');
     if (caloblin.length === 0) gridCaloblin.closest('section') && (gridCaloblin.innerHTML = '');
     document.getElementById('grid-repuestos').innerHTML = products.filter(p => p.category === 'repuesto').map(card).join('');
+
+    // Actualizar precios del hero con datos reales del E1
+    const e1 = products.find(p => p.name.toLowerCase().includes('e1') && p.category === 'parrilla');
+    if (e1) {
+      const elE1 = document.getElementById('hero-price-e1');
+      if (elE1) elE1.textContent = fmt(e1.price);
+      const elML = document.getElementById('hero-price-ml');
+      if (elML && e1.ml_price) elML.textContent = fmt(e1.ml_price);
+    }
 
     // Set e2 anchor
     const e2card = gridEgrill.querySelector('[id="e2-card"]');

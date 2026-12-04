@@ -203,6 +203,8 @@
       <img id="img-preview" class="modal-img-preview" src="" alt="" style="display:none">
     </div>
     <div class="field">
+      <label>Precio en Mercado Libre (opcional)</label>
+      <input type="number" id="f-ml-price" placeholder="69990">
       <label>Orden de aparición (número)</label>
       <input type="number" id="f-order" placeholder="1" min="0">
     </div>
@@ -270,6 +272,7 @@
     document.getElementById('f-price').value = p?.price || '';
     document.getElementById('f-desc').value = p?.description || '';
     document.getElementById('f-img').value = p?.image_url || '';
+    document.getElementById('f-ml-price').value = p?.ml_price || '';
     document.getElementById('f-order').value = p?.sort_order ?? 0;
     document.getElementById('modal-msg').innerHTML = '';
     activeState = p ? p.active : true;
@@ -309,6 +312,7 @@
       name: document.getElementById('f-name').value.trim(),
       category: document.getElementById('f-cat').value,
       price: parseInt(document.getElementById('f-price').value) || 0,
+      ml_price: parseInt(document.getElementById('f-ml-price').value) || null,
       description: document.getElementById('f-desc').value.trim(),
       image_url: document.getElementById('f-img').value.trim() || null,
       sort_order: parseInt(document.getElementById('f-order').value) || 0,
