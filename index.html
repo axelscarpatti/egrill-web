@@ -363,7 +363,7 @@
       : `<div class="product-img" style="font-size:56px;">🔥</div>`;
     return `
       <div class="product-card" id="${p.name.includes('E1') ? 'e1-card' : p.name.includes('E2') ? 'e2-card' : ''}">
-        <div class="product-img">${p.name.includes('E1') ? '<span class="badge-sale">Sale</span>' : ''}<span class="badge-transfer" style="${p.category !== 'parrilla' ? 'right:auto;left:14px;' : ''}">10% OFF por transferencia</span>${img}</div>
+        <div class="product-img"><span class="badge-transfer" style="${p.category !== 'parrilla' ? 'right:auto;left:14px;' : ''}">10% OFF por transferencia</span>${img}</div>
         <div class="product-body">
           <p class="product-price">${fmt(p.price)}</p>
           <p class="product-price-note">IVA incluido · <span style="color:#2ecc40;font-weight:600">envío incluido</span></p>
