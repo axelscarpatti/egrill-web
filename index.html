@@ -130,6 +130,7 @@
     .product-img { width: 100%; aspect-ratio: 1; object-fit: cover; background: linear-gradient(135deg,#E8E8ED,#D1D1D6); display: flex; align-items: center; justify-content: center; font-size: 56px; color: #C7C7CC; position: relative; }
     .product-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .badge-sale { position: absolute; top: 14px; left: 14px; background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; z-index: 2; font-family: var(--font); }
+    .badge-transfer { position: absolute; top: 14px; right: 14px; background: #fff; color: #e00; font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 20px; z-index: 2; font-family: var(--font); border: 1.5px solid #e00; }
     .product-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
     .product-cat { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; font-family: var(--font); }
     .product-name { font-size: 17px; font-weight: 700; color: var(--black); margin-bottom: 8px; line-height: 1.25; font-family: var(--font); }
@@ -362,7 +363,7 @@
       : `<div class="product-img" style="font-size:56px;">🔥</div>`;
     return `
       <div class="product-card" id="${p.name.includes('E1') ? 'e1-card' : p.name.includes('E2') ? 'e2-card' : ''}">
-        <div class="product-img">${p.name.includes('E1') ? '<span class="badge-sale">Sale</span>' : ''}${img}</div>
+        <div class="product-img">${p.name.includes('E1') ? '<span class="badge-sale">Sale</span>' : ''}<span class="badge-transfer">10% OFF por transferencia</span>${img}</div>
         <div class="product-body">
           <p class="product-price">${fmt(p.price)}</p>
           <p class="product-price-note">IVA incluido · <span style="color:#2ecc40;font-weight:600">envío incluido</span></p>
