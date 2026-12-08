@@ -249,7 +249,7 @@
     <div class="hero-img">
       <div class="hero-card hero-card-e1">
         <p class="hc-label">Parrilla E1</p>
-        <p class="hc-price" id="hero-price-e1">$139.487</p>
+        <p class="hc-price" id="hero-price-e1" style="visibility:hidden">$139.487</p>
         <p class="hc-envio">✓ envío incluido</p>
         <p class="hc-iva">IVA incluido</p>
       </div>
@@ -400,7 +400,7 @@
     const e1 = products.find(p => p.name.toLowerCase().includes('e1') && p.category === 'parrilla');
     if (e1) {
       const elE1 = document.getElementById('hero-price-e1');
-      if (elE1) elE1.textContent = fmt(e1.price);
+      if (elE1) { elE1.textContent = fmt(e1.price); elE1.style.visibility = ''; }
       const elML = document.getElementById('hero-price-ml');
       if (elML && e1.ml_price) elML.textContent = fmt(e1.ml_price);
     }
