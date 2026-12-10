@@ -350,7 +350,7 @@
   const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjY2t3emNqeHJ2Y2xjeW5nd2dtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY3MTM0NzcsImV4cCI6MjEwMjI4OTQ3N30.o-oRxxJY6j49B8GNkvA6RlU3SpM2OrkQ8Kqz4gTE-uE';
   const WA = '5492364532108';
 
-  function fmt(n) { return '$ ' + Number(n).toLocaleString('es-AR'); }
+  function fmt(n) { const v = Number(n); return '$ ' + (Number.isInteger(v) ? v.toLocaleString('es-AR') : v.toLocaleString('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2})); }
 
   function waUrl(p) {
     const msg = `Hola! Me interesa comprar:\n\n*${p.name}*\nPrecio: ${fmt(p.price)}\n\n¿Tienen disponibilidad y cómo sería el envío?`;
