@@ -257,7 +257,7 @@
 
       <a href="https://www.mercadolibre.com.ar/parrilla-electrica-egrill-modelo-e1/up/MLAU3238810451#polycard_client=search-desktop&be_origin=backend&overlay_label=not_apply&search_layout=grid&position=5&type=product&tracking_id=58e4e47f-c3ee-4e4c-b529-3f88e5778003&overlay_label_capability=not_apply&wid=MLA2121235594&sid=search" target="_blank" rel="noreferrer" class="hero-card hero-card-ml" style="text-decoration:none;display:block;">
         <p class="hc-label">Oferta compartida</p>
-        <p class="hc-price" id="hero-price-ml">$69.990</p>
+        <p class="hc-price" id="hero-price-ml" style="visibility:hidden">$69.990</p>
         <div class="hc-divider"></div>
         <p class="hc-desc">en tienda oficial mercadolibre</p>
         <p class="hc-free">con envío gratis</p>
@@ -402,7 +402,7 @@
       const elE1 = document.getElementById('hero-price-e1');
       if (elE1) { elE1.textContent = fmt(e1.price); elE1.style.visibility = ''; }
       const elML = document.getElementById('hero-price-ml');
-      if (elML && e1.ml_price) elML.textContent = fmt(e1.ml_price);
+      if (elML && e1.ml_price) { elML.textContent = fmt(e1.ml_price); elML.style.visibility = ''; }
     }
 
     // Set e2 anchor
